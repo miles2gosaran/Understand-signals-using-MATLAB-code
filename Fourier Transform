@@ -1,0 +1,56 @@
+clc;
+clear;
+close all;
+
+%% Signal Parameters
+fs = 1000;              % Sampling frequency (Hz)
+f = 50;                 % Signal frequency (Hz)
+A = 1;                  % Amplitude
+
+%% Time vector
+t = 0:1/fs:0.1;         % 100 ms duration
+
+%% Generate sine signal
+x = A*sin(2*pi*f*t);
+
+%% Plot Time Domain Signals
+figure;
+
+% Continuous-time representation
+subplot(3,1,1);
+plot(t,x,'LineWidth',2);
+grid on;
+xlabel('Time (s)');
+ylabel('Amplitude');
+title('Continuous-Time Representation of 50 Hz Sine Signal');
+
+% Discrete-time representation
+subplot(3,1,2);
+stem(t,x,'filled');
+grid on;
+xlabel('Time (s)');
+ylabel('Amplitude');
+title(['Discrete-Time Sampled Signal (f_s = ',num2str(fs),' Hz)']);
+
+%% Fourier Transform (FFT)
+N = length(x);          % Number of samples
+
+X = fft(x);             % Compute FFT
+
+% Magnitude spectrum
+X_mag = abs(X)/N;
+
+% One-sided spectrum
+X_mag = 2*X_mag(1:floor(N/2)+1);
+
+% Frequency axis
+freq = (0:floor(N/2))*fs/N;
+
+%% Plot Frequency Spectrum
+subplot(3,1,3);
+plot(freq,X_mag,'LineWidth',2);
+grid on;
+xlabel('Frequency (Hz)');
+ylabel('Magnitude');
+title('Frequency Spectrum of Input Signal');
+xlim([0 fs/2]);
